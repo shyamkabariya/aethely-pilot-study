@@ -60,7 +60,11 @@ A language model can give a different answer to the same question each time. Ask
 If the same model checks and grades, it may agree with itself, which is self-grading bias. In the v2 run, Haiku answered and checked, and Sonnet graded. The grader is still an AI, so I am checking a random sample of 40 grader labels by hand.
 
 **3. How do you know the grader is right?**
-I don't know yet, and that is a real limitation. `human_check.csv` has 40 random answers for me to label myself, so I can report how often I agree with the grader. Some grader flags are not real errors. For example, the agent said "we are open today", which used the date in its prompt, but the grader did not see that date.
+I don't know yet, and that is a real limitation. `human_check.csv` has 40 random answers for me to label myself, so I can report how often I agree with the grader. Also, most baseline flags were not real errors. 16 of the 17 came from Aethely's own instructions, which the grader could not see:
+- 8 stated today's date;
+- 8 promised that the team would call back.
+
+Only 1 was a real guess ("Blue Cross is likely covered"). So the error rate depends on what counts as "supported".
 
 **4. Why is the check version about 3 times slower?**
 It makes two model calls in a row: first the draft, then the check. The caller waits for both, so the latency is the sum of the two calls (0.80 s average without the check, 2.58 s with it). Making the check faster, or running it only when it is needed, is an open question.

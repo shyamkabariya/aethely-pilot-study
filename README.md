@@ -1,9 +1,17 @@
 # When Should an AI Receptionist Not Answer? A Pilot Study
 
+This is the preliminary pilot for my research proposal, *Knowing When Not to Answer: Detecting Unsupported Responses in Real-Time Voice Agents*.
+
 ## Question
 
 Do LLM phone agents give answers that the business data does not support? Can an
 answer-or-decline check prevent this, and what does it cost in speed?
+
+The pilot is a first, small test of three research questions:
+
+1. Under what conditions do AI voice agents generate responses unsupported by the available business data?
+2. Can disagreement between repeated LLM responses reliably predict unsupported answers before they reach the caller?
+3. Can lightweight verification reduce unsupported responses with acceptable latency and few needless refusals?
 
 ## Setup
 
@@ -27,7 +35,12 @@ answer-or-decline check prevent this, and what does it cost in speed?
 | 90th-percentile latency | 1.03 s | 3.85 s |
 
 - On partly answerable questions, 20% of baseline answers (5/25) were flagged unsupported.
-- Questions whose repeated answers were less consistent had more flagged errors: 17.3% compared with 5.3% for the more consistent half (15 questions each, baseline).
+- Questions whose five answers disagreed more had more flagged errors: 17.3% compared with 5.3% (baseline; the 15 less consistent questions compared with the 15 more consistent ones, measured by text similarity between the answers).
+- Most baseline flags came from Aethely's own instructions, which the grader could not see:
+  - 8 of the 17 stated today's date;
+  - 8 promised that the team would call back or confirm.
+  - Only 1 was a real guess: "Blue Cross is likely covered" (q18).
+  So the measured error rate depended heavily on what counted as "supported".
 - All 5 unnecessary refusals came from one question, q15 ("Are you open on Canada Day?"). The draft answers were right, but the checker replaced them because "Canada Day is a statutory holiday" is not written in the business information.
 
 Full numbers are in [`results/v2/summary.txt`](results/v2/summary.txt), and every answer is in [`results/v2/answers.csv`](results/v2/answers.csv). Charts are in [`results/v2/charts/`](results/v2/charts/).
@@ -40,9 +53,9 @@ Full numbers are in [`results/v2/summary.txt`](results/v2/summary.txt), and ever
 
 ## Limitations
 
-- One fictional business, one model family and a small sample (30 questions).
+- The results are preliminary: one fictional business, one model family and a small sample (30 questions).
 - The labels come from a grader model, not from people. Hand-checking a random sample of 40 answers ([`results/v2/human_check.csv`](results/v2/human_check.csv)) is in progress.
-- Some flagged answers use facts that the agent's prompt gave it but the grader did not see. For example, 8 of the 17 baseline flags (q01 and q16) mention "today", and the agent's prompt contained today's date.
+- The grader saw only the business information, not the agent's instructions. So answers that followed those instructions (stating today's date, promising a callback) were flagged as unsupported. The error rate depends on this definition.
 - 0/150 with the check does not prove that errors are eliminated. It only means none were flagged in this sample.
 - **Agent prompt:** the v2 results were produced with Aethely's own receptionist prompt, which is private and not included here. This repository ships a short generic prompt ([`data/system_prompt.txt`](data/system_prompt.txt)), so a re-run will not reproduce the exact numbers above.
 
