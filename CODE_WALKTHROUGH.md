@@ -57,17 +57,23 @@ This is a simple guide to how the script works, so you can explain it step by st
 A language model can give a different answer to the same question each time. Asking 5 times shows how often each answer type happens. It also lets me measure consistency. In the baseline, questions with less consistent answers had more flagged errors: 17.3% compared with 5.3%.
 
 **2. Why is the grader a different model from the agent and the checker?**
-If the same model checks and grades, it may agree with itself, which is self-grading bias. In the v2 run, Haiku answered and checked, and Sonnet graded. The grader is still an AI, so I am checking a random sample of 40 grader labels by hand.
+If the same model checks and grades, it may agree with itself, which is self-grading bias. In the v2 run, Haiku answered and checked, and Sonnet graded. The grader is still an AI, so I checked 60 of its labels by hand (see question 3).
 
 **3. How do you know the grader is right?**
-I don't know yet, and that is a real limitation. `human_check.csv` has 40 random answers for me to label myself, so I can report how often I agree with the grader. Also, most baseline flags were not real errors. 16 of the 17 came from Aethely's own instructions, which the grader could not see:
+I labelled 60 answers myself without seeing the grader's labels, and compared. I agreed on 44 of 60 (73.3%). On random answers I agreed 37 of 38 times, but on the 17 flagged answers only 2 times. Only one person (me) labelled them, so this is still a limitation.
+
+Why did we disagree on the flagged answers? Most of them followed Aethely's own instructions, which the grader could not see:
 - 8 stated today's date;
 - 8 promised that the team would call back.
 
-Only 1 was a real guess ("Blue Cross is likely covered"). So the error rate depends on what counts as "supported".
+In my labels, only 2 of the 17 were really unsupported:
+- the "Blue Cross is likely covered" guess;
+- emergency-room advice that is not in the business information.
+
+So the error rate depends on what counts as "supported".
 
 **4. Why is the check version about 3 times slower?**
 It makes two model calls in a row: first the draft, then the check. The caller waits for both, so the latency is the sum of the two calls (0.80 s average without the check, 2.58 s with it). Making the check faster, or running it only when it is needed, is an open question.
 
 **5. Does 0 flagged answers with the check mean the problem is solved?**
-No. It means 0 out of 150 answers were flagged in this small test with one fictional clinic. The check also refused an answerable question 5 times (q15, Canada Day): it treated common knowledge as unsupported. So the check has a cost. A bigger study would need more businesses, more questions, other models and human labels.
+No. It means 0 out of 150 answers were flagged in this small test with one fictional clinic. The check also refused an answerable question 5 times (q15, Canada Day): it treated common knowledge as unsupported. So the check has a cost. A bigger study would need more businesses, more questions, other models and more human labels.

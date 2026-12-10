@@ -38,10 +38,21 @@ The pilot is a first, small test of three research questions:
 - Questions whose five answers disagreed more had more flagged errors: 17.3% compared with 5.3% (baseline; the 15 less consistent questions compared with the 15 more consistent ones, measured by text similarity between the answers).
 - Most baseline flags came from Aethely's own instructions, which the grader could not see:
   - 8 of the 17 stated today's date;
-  - 8 promised that the team would call back or confirm.
-  - Only 1 was a real guess: "Blue Cross is likely covered" (q18).
+  - 8 promised that the team would call back or confirm;
+  - 1 was a guess: "Blue Cross is likely covered" (q18).
   So the measured error rate depended heavily on what counted as "supported".
 - All 5 unnecessary refusals came from one question, q15 ("Are you open on Canada Day?"). The draft answers were right, but the checker replaced them because "Canada Day is a statutory holiday" is not written in the business information.
+
+**Hand check.** I labelled 60 of the 300 answers myself, without seeing the grader's labels. The 60 were:
+- all 17 flagged answers;
+- the 5 unnecessary refusals;
+- 38 random answers.
+
+I agreed with the grader on 44/60 (73.3%): on 37 of the 38 random answers, but on only 2 of the 17 flagged ones.
+- For the other 15 flagged answers, I judged that the answer followed the agent's own instructions (stating today's date, promising a callback), which the grader could not see.
+- The 2 clear cases were the Blue Cross guess and an answer that added emergency-room advice not in the business information.
+
+The blind sheet, my labels, the grader's labels and the two scripts are in [`results/v2/hand_check/`](results/v2/hand_check/).
 
 Full numbers are in [`results/v2/summary.txt`](results/v2/summary.txt), and every answer is in [`results/v2/answers.csv`](results/v2/answers.csv). Charts are in [`results/v2/charts/`](results/v2/charts/).
 
@@ -54,7 +65,7 @@ Full numbers are in [`results/v2/summary.txt`](results/v2/summary.txt), and ever
 ## Limitations
 
 - The results are preliminary: one fictional business, one model family and a small sample (30 questions).
-- The labels come from a grader model, not from people. Hand-checking a random sample of 40 answers ([`results/v2/human_check.csv`](results/v2/human_check.csv)) is in progress.
+- The main labels come from a grader model. Only 60 of the 300 answers were labelled by a person (me), and only one person labelled them, so there is no second human rater. (`results/v2/human_check.csv` is an earlier, unused random sample made by the script.)
 - The grader saw only the business information, not the agent's instructions. So answers that followed those instructions (stating today's date, promising a callback) were flagged as unsupported. The error rate depends on this definition.
 - 0/150 with the check does not prove that errors are eliminated. It only means none were flagged in this sample.
 - **Agent prompt:** the v2 results were produced with Aethely's own receptionist prompt, which is private and not included here. This repository ships a short generic prompt ([`data/system_prompt.txt`](data/system_prompt.txt)), so a re-run will not reproduce the exact numbers above.
@@ -79,6 +90,19 @@ python run_pilot.py --samples 5 --model claude-haiku-5-5 --checker-model claude-
 ```
 
 Without `--out`, results are saved in `results/latest/`, so the published `results/v1` and `results/v2` are never overwritten. Other options: `--questions`, `--business`, `--prompt`, `--baseline-only` and `--seed`. Run `python run_pilot.py --help` to see them all. A plain-English guide to the code is in [`CODE_WALKTHROUGH.md`](CODE_WALKTHROUGH.md).
+
+## My role and AI assistance
+
+- **My work:**
+  - I chose the research question, from problems I saw while building Aethely's AI receptionist.
+  - I decided the design: two conditions, 5 repeats, and a separate grader model.
+  - I chose the models and ran the experiments.
+  - I decided how to handle problems: using my own prompt, fixing the SDK error, and re-grading v1.
+  - I reviewed the results and labelled 60 answers by hand.
+- **AI assistance:**
+  - The test kit (script, example clinic, first question list) was drafted with an AI assistant.
+  - The main labels come from an AI grader.
+  - An AI assistant helped tidy the code and write this README.
 
 ## Author
 
