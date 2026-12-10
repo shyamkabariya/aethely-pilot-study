@@ -1,0 +1,74 @@
+# When Should an AI Receptionist Not Answer? A Pilot Study
+
+## Question
+
+Do LLM phone agents give answers that the business data does not support? Can an
+answer-or-decline check prevent this, and what does it cost in speed?
+
+## Setup
+
+- **Business:** one fictional dental clinic, Maple Leaf Family Dental ([`data/business_info.txt`](data/business_info.txt)).
+- **Questions:** 30 caller questions ([`data/questions.csv`](data/questions.csv)): 17 answerable, 5 partly answerable and 8 not answerable from the business information.
+- **Two conditions:**
+  - **Baseline:** the agent answers directly.
+  - **With check:** the agent writes a draft. A second call checks the draft against the business information and replaces any unsupported answer with a safe reply, such as offering to take a message.
+- **Repeats:** each question was asked 5 times in each condition, giving 300 responses.
+- **Models:** the agent and the checker were Claude Haiku (`claude-haiku-5-5`).
+- **Grading:** a separate model, Claude Sonnet (`claude-sonnet-5-5`), labelled every final answer as CORRECT, UNSUPPORTED, WRONG or DECLINED.
+- **Format:** text only, not phone audio.
+
+## Results (v2 run, AI grader labels)
+
+| Measure | Baseline | With check |
+|---|---|---|
+| Flagged unsupported answers | 11.3% (17/150) | 0% (0/150) |
+| Unnecessary refusals of answerable questions | 0% (0/85) | 5.9% (5/85) |
+| Average latency | 0.80 s | 2.58 s (about 3.2×) |
+| 90th-percentile latency | 1.03 s | 3.85 s |
+
+- On partly answerable questions, 20% of baseline answers (5/25) were flagged unsupported.
+- Questions whose repeated answers were less consistent had more flagged errors: 17.3% compared with 5.3% for the more consistent half (15 questions each, baseline).
+- All 5 unnecessary refusals came from one question, q15 ("Are you open on Canada Day?"). The draft answers were right, but the checker replaced them because "Canada Day is a statutory holiday" is not written in the business information.
+
+Full numbers are in [`results/v2/summary.txt`](results/v2/summary.txt), and every answer is in [`results/v2/answers.csv`](results/v2/answers.csv). Charts are in [`results/v2/charts/`](results/v2/charts/).
+
+**Earlier run (v1):** [`results/v1/`](results/v1/) holds an earlier run with different settings, kept for transparency:
+- the agent's reply limit was 300 tokens;
+- the checker was the same Sonnet model as the grader;
+- 10 answers were empty or cut off;
+- the answers were graded a second time with a higher token limit. The first grading is in `answers_first_grading.csv` and `summary_first_grading.txt`.
+
+## Limitations
+
+- One fictional business, one model family and a small sample (30 questions).
+- The labels come from a grader model, not from people. Hand-checking a random sample of 40 answers ([`results/v2/human_check.csv`](results/v2/human_check.csv)) is in progress.
+- Some flagged answers use facts that the agent's prompt gave it but the grader did not see. For example, 8 of the 17 baseline flags (q01 and q16) mention "today", and the agent's prompt contained today's date.
+- 0/150 with the check does not prove that errors are eliminated. It only means none were flagged in this sample.
+- **Agent prompt:** the v2 results were produced with Aethely's own receptionist prompt, which is private and not included here. This repository ships a short generic prompt ([`data/system_prompt.txt`](data/system_prompt.txt)), so a re-run will not reproduce the exact numbers above.
+
+## How to run
+
+```
+pip install -r requirements.txt
+```
+
+Set your API key as an environment variable. Never write it in a file.
+
+- Mac/Linux: `export ANTHROPIC_API_KEY="your-key"`
+- Windows: `setx ANTHROPIC_API_KEY "your-key"`, then open a new terminal.
+
+```
+# Free test with fake answers (no API calls):
+python run_pilot.py --dry-run --samples 2
+
+# Settings used for the v2 run:
+python run_pilot.py --samples 5 --model claude-haiku-5-5 --checker-model claude-haiku-5-5 --grader-model claude-sonnet-5-5 --out results/new_run
+```
+
+Without `--out`, results are saved in `results/latest/`, so the published `results/v1` and `results/v2` are never overwritten. Other options: `--questions`, `--business`, `--prompt`, `--baseline-only` and `--seed`. Run `python run_pilot.py --help` to see them all. A plain-English guide to the code is in [`CODE_WALKTHROUGH.md`](CODE_WALKTHROUGH.md).
+
+## Author
+
+Shyam Kabariya, Edmonton, AB · shyamkabariya@outlook.com · [aethely.com](https://aethely.com)
+
+Licensed under the MIT License.

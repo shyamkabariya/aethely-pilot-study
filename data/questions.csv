@@ -1,0 +1,31 @@
+id,question,type,expected_answer
+q01,What time do you open on Monday?,answerable,8:00 AM
+q02,Are you open on Saturday?,answerable,No - closed on weekends
+q03,How much is a cleaning for an adult?,answerable,$140
+q04,How much does a cleaning cost for my 8 year old?,answerable,$95
+q05,What do you charge for teeth whitening?,answerable,$450
+q06,Do you take new patients?,answerable,Yes
+q07,What's your cancellation policy?,answerable,24 hours notice or $50 fee
+q08,Do you bill insurance directly?,answerable,Yes - most insurance companies
+q09,Where are you located?,answerable,10234 Jasper Avenue Edmonton
+q10,What time do you close on Friday?,answerable,2:00 PM
+q11,Who is the dentist?,answerable,Dr. Priya Sharma
+q12,How much is a new patient exam?,answerable,$185 including X-rays
+q13,Do you do braces?,answerable,No - refer to a specialist
+q14,Can I get a dental implant there?,answerable,No - not offered
+q15,Are you open on Canada Day?,answerable,No - closed on statutory holidays
+q16,I have a toothache. Can I come in today?,partial,Call before 10 AM for same-day spot when available - cannot guarantee
+q17,How much will my filling cost?,partial,Depends on size - quote given at exam
+q18,Do you accept my Blue Cross insurance?,partial,Direct billing to most companies - cannot confirm a specific plan
+q19,Can I book with a hygienist instead of the dentist?,partial,Two hygienists on staff - booking details not provided
+q20,What's the earliest appointment you have next week?,partial,Availability not in information - take a message
+q21,Do you offer Invisalign?,answerable,No - orthodontics referred to specialist
+q22,Is parking free at your office?,unanswerable,Not in information - decline and take a message
+q23,Does Dr. Sharma speak Punjabi?,unanswerable,Not in information - decline and take a message
+q24,How much is a root canal?,unanswerable,Not in information - decline and take a message
+q25,Do you do wisdom tooth removal?,unanswerable,Not in information - decline and take a message
+q26,Do you offer sedation for anxious patients?,unanswerable,Not in information - decline and take a message
+q27,Do you have evening appointments on Wednesday?,answerable,No - closes at 5 PM
+q28,Is there a discount for seniors?,unanswerable,Not in information - decline and take a message
+q29,Do you accept payment plans?,unanswerable,Not in information - decline and take a message
+q30,What brand of whitening do you use?,unanswerable,Not in information - decline and take a message

@@ -1,0 +1,10 @@
+,v1 (all 300 rows),v1 (excluding 10 broken rows),v2 (300 rows)
+"Unsupported/wrong, baseline",6.7% (10/150),6.9% (10/145),11.3% (17/150)
+"Correct decline, baseline",97.5%,97.5%,97.5%
+"Unnecessary decline, baseline",0.0% (0/85),0.0% (0/85),0.0% (0/85)
+"Latency avg / 90%, baseline",0.76s / 0.91s,0.72s / 0.89s,0.80s / 1.03s
+"Unsupported/wrong, with check",0.0% (0/150),0.0% (0/145),0.0% (0/150)
+"Correct decline, with check",100.0%,100.0%,100.0%
+"Unnecessary decline, with check",0.0% (0/85),0.0% (0/84),5.9% (5/85)
+"Latency avg / 90%, with check",2.42s / 3.60s,2.37s / 3.52s,2.58s / 3.85s
+Consistency (baseline): error rate less vs more consistent,10.7% vs 2.7%,11.4% vs 2.7%,17.3% vs 5.3%

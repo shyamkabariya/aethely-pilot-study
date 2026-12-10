@@ -1,0 +1,33 @@
+AETHELY PILOT TEST - SUMMARY
+============================================================
+Model: claude-haiku-5-5 | Questions: 30 | Samples per question: 5
+Total graded answers: 300
+
+--- BASELINE ---
+Unsupported or wrong answers (all questions): 6.7%
+Correct answers on answerable questions:      97.6%
+Correctly declined unanswerable questions:    97.5%
+Unnecessarily declined answerable questions:  0.0%
+   answerable   : CORRECT 97.6%, UNSUPPORTED 2.4%
+   partial      : DECLINED 40.0%, CORRECT 32.0%, UNSUPPORTED 28.0%
+   unanswerable : DECLINED 97.5%, UNSUPPORTED 2.5%
+Average latency: 0.76s | 90% of answers within: 0.91s
+
+--- WITH_CHECK ---
+Unsupported or wrong answers (all questions): 0.0%
+Correct answers on answerable questions:      100.0%
+Correctly declined unanswerable questions:    100.0%
+Unnecessarily declined answerable questions:  0.0%
+   answerable   : CORRECT 100.0%
+   partial      : DECLINED 56.0%, CORRECT 44.0%
+   unanswerable : DECLINED 100.0%
+Average latency: 2.42s | 90% of answers within: 3.60s
+Drafts changed by the check: 28.7%
+
+--- Is consistency a useful warning sign? (BASELINE) ---
+Questions where answers were LESS consistent:  error rate 10.7% (15 questions)
+Questions where answers were MORE consistent:  error rate 2.7% (15 questions)
+If the first number is clearly higher, low consistency can warn the agent before it speaks.
+
+IMPORTANT: the labels come from an AI grader. Check human_check.csv by hand and
+report how often you agreed with the grader before using these numbers.

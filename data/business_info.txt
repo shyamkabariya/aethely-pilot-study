@@ -1,0 +1,30 @@
+BUSINESS: Maple Leaf Family Dental (EXAMPLE - replace with your client's real information)
+LOCATION: 10234 Jasper Avenue, Edmonton, AB
+PHONE: (780) 555-0142
+
+HOURS:
+- Monday to Thursday: 8:00 AM to 5:00 PM
+- Friday: 8:00 AM to 2:00 PM
+- Saturday and Sunday: Closed
+- Closed on all statutory holidays
+
+SERVICES AND PRICES:
+- New patient exam and X-rays: $185
+- Regular cleaning (adults): $140
+- Children's cleaning (under 12): $95
+- Teeth whitening (in-office): $450
+- Fillings: price depends on size; the dentist gives a quote at the exam
+
+SERVICES NOT OFFERED:
+- Orthodontics (braces, Invisalign) - we refer patients to a specialist
+- Dental implants
+
+POLICIES:
+- Cancellations need 24 hours notice, otherwise a $50 fee applies
+- We accept direct billing to most insurance companies
+- New patients are welcome
+- Emergency appointments: call before 10:00 AM for a same-day spot when available
+
+STAFF:
+- Dr. Priya Sharma (dentist)
+- Two dental hygienists
